@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Transações Bancárias</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="pbi-fullpage">
+    <!-- Barra superior estilo Power BI -->
+    <header class="pbi-topbar">
+      <div class="pbi-brand">
+        <span class="pbi-accent-pill"></span>
+        <h1 class="pbi-report-title">Dashboard Transações Bancárias</h1>
+      </div>
+
+      <div class="pbi-slicer-group">
+        <div class="pbi-slicer">
+          <label for="anoSelect">Ano</label>
+          <select id="anoSelect" onchange="mudarAno()">
+            <option value="TODOS">Todos</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+
+        <div class="pbi-slicer">
+          <label for="catSelect">Categoria</label>
+          <select id="catSelect" onchange="mudarSelectFiltro('cat', this.value)">
+            <option value="">Todas</option>
+            <option value="Transportes">Transportes</option>
+            <option value="Outros">Outros</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Combustível">Combustível</option>
+            <option value="Supermercado">Supermercado</option>
+            <option value="Habitação">Habitação</option>
+            <option value="Restauração">Restauração</option>
+            <option value="Educação">Educação</option>
+          </select>
+        </div>
+
+        <div class="pbi-slicer">
+          <label for="canalSelect">Canal</label>
+          <select id="canalSelect" onchange="mudarSelectFiltro('canal', this.value)">
+            <option value="">Todos</option>
+            <option value="ATM">ATM</option>
+            <option value="Balcão">Balcão</option>
+            <option value="POS">POS</option>
+            <option value="Online">Online</option>
+            <option value="App">App</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canvas em tela cheia do navegador -->
+    <main class="pbi-canvas">
+      <!-- Linha 1: 4 Cartões KPI -->
+      <section class="pbi-kpi-row">
+        <article class="pbi-visual pbi-kpi-card">
+          <div class="pbi-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 19h16v2H4zm2-4h3v3H6zm5-5h3v8h-3zm5-4h3v12h-3z"/></svg>
+          </div>
+          <div class="pbi-kpi-text">
+            <span class="pbi-kpi-label">VOLUME TRATADO (MZN)</span>
+            <strong class="pbi-kpi-val" id="kpiVolume">79,1M</strong>
+            <span class="pbi-kpi-sub">Total transaccionado válido</span>
+          </div>
+        </article>
+
+        <article class="pbi-visual pbi-kpi-card">
+          <div class="pbi-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <div class="pbi-kpi-text">
+            <span class="pbi-kpi-label">TRANSACÇÕES TRATADAS</span>
+            <strong class="pbi-kpi-val" id="kpiTratadas">1.000</strong>
+            <span class="pbi-kpi-sub">Registos aprovados</span>
+          </div>
+        </article>
+
+        <article class="pbi-visual pbi-kpi-card">
+          <div class="pbi-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+          </div>
+          <div class="pbi-kpi-text">
+            <span class="pbi-kpi-label">EM QUARENTENA</span>
+            <strong class="pbi-kpi-val" id="kpiQuarentena">1.000</strong>
+            <span class="pbi-kpi-sub">Registos em análise</span>
+          </div>
+        </article>
+
+        <article class="pbi-visual pbi-kpi-card">
+          <div class="pbi-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          </div>
+          <div class="pbi-kpi-text">
+            <span class="pbi-kpi-label">TICKET MÉDIO (MZN)</span>
+            <strong class="pbi-kpi-val" id="kpiTicket">79K</strong>
+            <span class="pbi-kpi-sub">Média por transacção</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Linha 2: 3 Visuais principais -->
+      <section class="pbi-charts-row">
+        <article class="pbi-visual pbi-chart-tile">
+          <h2 class="pbi-chart-title">Volume Mensal (MZN)</h2>
+          <div class="pbi-canvas-wrap"><canvas id="chartVolMensal"></canvas></div>
+        </article>
+
+        <article class="pbi-visual pbi-chart-tile">
+          <h2 class="pbi-chart-title">Transacções por Mês (Qtd)</h2>
+          <div class="pbi-canvas-wrap"><canvas id="chartQtdMensal"></canvas></div>
+        </article>
+
+        <article class="pbi-visual pbi-chart-tile">
+          <h2 class="pbi-chart-title">Transacções por Canal</h2>
+          <div class="pbi-donut-grid">
+            <div class="pbi-donut-wrap"><canvas id="chartCanal"></canvas></div>
+            <ul class="pbi-legend" id="canalLegend"></ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- Linha 3: 3 Visuais Top 5 -->
+      <section class="pbi-charts-row">
+        <article class="pbi-visual pbi-chart-tile">
+          <h2 class="pbi-chart-title">Top 5 Motivos de Quarentena</h2>
+          <div class="pbi-canvas-wrap"><canvas id="chartTopQuar"></canvas></div>
+        </article>
+
+        <article class="pbi-visual pbi-chart-tile">
+          <h2 class="pbi-chart-title">Top 5 Volume por Categoria</h2>
+          <div class="pbi-canvas-wrap"><canvas id="chartTopCat"></canvas></div>
+        </article>
+
+        <article class="pbi-visual pbi-chart-tile">
+          <h2 class="pbi-chart-title">Top 5 Volume por País</h2>
+          <table class="pbi-matrix">
+            <thead>
+              <tr>
+                <th>País</th>
+                <th class="th-right">Volume (MZN)</th>
+              </tr>
+            </thead>
+            <tbody id="paisTableBody"></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

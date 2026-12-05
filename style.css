@@ -1,0 +1,338 @@
+:root {
+  --pbi-navy: #113b66;
+  --pbi-blue-mid: #1f5c99;
+  --pbi-gold: #f2c811;
+  --pbi-canvas: #e6ecf2;
+  --pbi-card: #ffffff;
+  --pbi-border: #cfd9e3;
+  --pbi-text: #111827;
+  --pbi-muted: #4b5563;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--pbi-canvas);
+  color: var(--pbi-text);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tela cheia do navegador */
+.pbi-fullpage {
+  width: 100vw;
+  min-height: 100vh;
+  height: 100vh;
+  background: var(--pbi-canvas);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Cabeçalho estilo Power BI em largura total */
+.pbi-topbar {
+  height: 56px;
+  background: var(--pbi-navy);
+  color: #ffffff;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pbi-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.pbi-accent-pill {
+  width: 4px;
+  height: 24px;
+  background: var(--pbi-gold);
+  border-radius: 2px;
+}
+
+.pbi-report-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.pbi-slicer-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pbi-slicer {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pbi-slicer label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #dbeafe;
+  text-transform: uppercase;
+}
+
+.pbi-slicer select {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.pbi-slicer select option {
+  background: var(--pbi-navy);
+  color: #ffffff;
+}
+
+/* Área útil ocupando toda a altura restante do browser */
+.pbi-canvas {
+  flex: 1;
+  width: 100%;
+  padding: 14px 20px 16px;
+  display: grid;
+  grid-template-rows: 104px 1fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+.pbi-visual {
+  background: var(--pbi-card);
+  border: 1px solid var(--pbi-border);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+/* Linha 1: 4 KPIs */
+.pbi-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pbi-kpi-card {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 3px solid var(--pbi-navy);
+}
+
+.pbi-kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--pbi-navy);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pbi-kpi-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #ffffff;
+}
+
+.pbi-kpi-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.pbi-kpi-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pbi-muted);
+  letter-spacing: 0.03em;
+}
+
+.pbi-kpi-val {
+  font-size: 1.68rem;
+  font-weight: 800;
+  color: var(--pbi-navy);
+  line-height: 1.15;
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pbi-kpi-sub {
+  font-size: 0.72rem;
+  color: var(--pbi-muted);
+}
+
+/* Linhas 2 e 3: 3 Visuais por linha */
+.pbi-charts-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 0;
+}
+
+.pbi-chart-tile {
+  padding: 12px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pbi-chart-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--pbi-text);
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.pbi-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  cursor: pointer;
+}
+
+/* Rosca + legenda lateral */
+.pbi-donut-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.pbi-donut-wrap {
+  position: relative;
+  height: 100%;
+  max-height: 250px;
+  cursor: pointer;
+}
+
+.pbi-legend {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.pbi-legend li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.pbi-legend li:hover {
+  background: #f1f5f9;
+}
+
+.legend-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--pbi-text);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legend-pct {
+  font-weight: 700;
+  color: var(--pbi-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabela Top 5 País */
+.pbi-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-top: 4px;
+}
+
+.pbi-matrix th {
+  padding: 7px 8px;
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--pbi-muted);
+  border-bottom: 1px solid var(--pbi-border);
+}
+
+.pbi-matrix th.th-right {
+  text-align: right;
+}
+
+.pbi-matrix td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #eef2f6;
+  font-weight: 600;
+  color: var(--pbi-text);
+}
+
+.pbi-matrix td.bar-td {
+  width: 56%;
+  padding: 4px 6px;
+}
+
+.pbi-data-bar {
+  background: var(--pbi-blue-mid);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 6px 10px;
+  border-radius: 2px;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .pbi-fullpage {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+  .pbi-canvas {
+    grid-template-rows: auto auto auto;
+  }
+  .pbi-kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .pbi-charts-row { grid-template-columns: 1fr; }
+  .pbi-canvas-wrap { height: 240px; }
+}
+
+@media (max-width: 600px) {
+  .pbi-kpi-row { grid-template-columns: 1fr; }
+}
