@@ -1,7 +1,7 @@
 const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 const PALETA_PBI = ["#113b66", "#1f5c99", "#3981c7", "#78b3eb", "#bddcf8"];
 
-const DADOS_MONEVO = {
+const DADOS_TRANSACOES = {
   TODOS: {
     vol: 79051077,
     trat: 1000,
@@ -263,7 +263,7 @@ function renderLegendaDonut(itens) {
 }
 
 function renderDashboard() {
-  const d = DADOS_MONEVO[estado.ano] || DADOS_MONEVO.TODOS;
+  const d = DADOS_TRANSACOES[estado.ano] || DADOS_TRANSACOES.TODOS;
 
   let fator = 1;
   if (estado.mesIdx !== null) {
@@ -465,5 +465,13 @@ function renderDashboard() {
   // 6. Tabela Top 5 País
   renderTabelaPaises(d.top5_pais, (estado.mesIdx !== null || estado.canal || estado.cat) ? fator : 1);
 }
+
+let resizeTimer;
+window.addEventListener("resize", function() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function() {
+    renderDashboard();
+  }, 150);
+});
 
 renderDashboard();
