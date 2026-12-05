@@ -1,4 +1,4 @@
-# Projecto 01 — Qualidade e Tratamento de Dados de Transacções Bancárias (Monevo)
+# Projecto 01 — Qualidade e Tratamento de Dados de Transacções Bancárias
 
 Solução de diagnóstico, limpeza, validação, normalização, enriquecimento e monitorização de qualidade de dados de transacções bancárias e comerciantes, acompanhada de um dashboard executivo interactivo estilo **Power BI** para visualização web e portfólio.
 
@@ -6,7 +6,7 @@ Solução de diagnóstico, limpeza, validação, normalização, enriquecimento 
 
 ## 1. Contexto
 
-A **Monevo** é uma fintech especializada em pagamentos digitais e serviços de conta digital, com cerca de **380.000 utilizadores activos** e um volume mensal de **2,4 milhões de transacções**. O crescimento rápido da operação trouxe desafios relevantes à fiabilidade dos dados exportados do sistema de *core banking* (fornecido por entidade externa), que chegam em formato bruto sem validação ou padronização suficientes.
+Operações de pagamentos digitais e serviços de conta digital geram volumes elevados de transacções mensais. Quando os dados exportados do sistema de *core banking* chegam em formato bruto sem validação ou padronização suficientes, surgem falhas de consistência que afectam a análise e os produtos digitais.
 
 Entre os principais problemas identificados estão montantes inválidos ou com sinal trocado, categorias ausentes ou inconsistentes, datas em formatos mistos, identificadores bancários (IBAN) mascarados ou inválidos, países em falta ou inválidos e comerciantes sem correspondência.
 
@@ -75,7 +75,7 @@ Foi desenhado um pipeline de qualidade de dados com separação estrita entre ca
 ## 5. Estrutura do Repositório
 
 ```text
-├── index.html   # Interface do dashboard interactivo estilo Power BI e filtros (Ano, Categoria, Canal)
+├── index.html   # Interface do dashboard interactivo de transacções bancárias e filtros (Ano, Categoria, Canal)
 ├── style.css    # Estilização executiva (#113b66 / #e6ecf2) e layout responsivo em tela cheia
 ├── app.js       # Dados, filtragem cruzada e renderização dos gráficos (Chart.js)
 └── README.md    # Documentação do projecto
